@@ -1,0 +1,1520 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Pixel Pro Solution — Digitalna Arhitektura</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;1,300&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#050505;
+  --surface:rgba(255,255,255,0.03);
+  --border:rgba(255,255,255,0.07);
+  --border-glow:rgba(0,212,255,0.25);
+  --cyan:#00d4ff;
+  --cyan-dim:rgba(0,212,255,0.08);
+  --cyan-mid:rgba(0,212,255,0.18);
+  --cyan-glow:rgba(0,212,255,0.4);
+  --white:#ffffff;
+  --muted:rgba(255,255,255,0.38);
+  --muted2:rgba(255,255,255,0.55);
+  --font:'Plus Jakarta Sans',sans-serif;
+  --r:24px;
+  --r-sm:14px;
+}
+
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--white);
+  font-family:var(--font);
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+a{text-decoration:none;color:inherit}
+::selection{background:var(--cyan);color:#000}
+
+/* SCROLL REVEAL */
+.reveal{
+  opacity:0;
+  transform:translateY(36px);
+  transition:opacity 0.75s cubic-bezier(.16,1,.3,1), transform 0.75s cubic-bezier(.16,1,.3,1);
+}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-d1{transition-delay:.1s}
+.reveal-d2{transition-delay:.2s}
+.reveal-d3{transition-delay:.3s}
+.reveal-d4{transition-delay:.4s}
+.reveal-d5{transition-delay:.5s}
+
+/* NAV */
+nav{
+  position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:200;
+  width:calc(100% - 48px);max-width:1200px;
+  background:rgba(5,5,5,0.65);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:var(--r);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 28px;height:58px;
+  box-shadow:0 8px 40px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.06);
+}
+.nav-logo{
+  font-size:15px;font-weight:800;letter-spacing:-.01em;
+  display:flex;align-items:center;gap:10px;
+}
+.nav-logo-mark{
+  width:28px;height:28px;border-radius:8px;
+  background:var(--cyan);display:flex;align-items:center;justify-content:center;
+}
+.nav-logo-mark svg{width:16px;height:16px}
+.nav-logo span{color:var(--muted);font-weight:300;font-size:14px;margin-left:2px}
+.nav-links{display:flex;gap:32px;align-items:center}
+.nav-links a{font-size:13px;font-weight:500;color:var(--muted2);letter-spacing:.01em;transition:color .2s}
+.nav-links a:hover{color:var(--white)}
+.nav-right{display:flex;align-items:center;gap:12px}
+.btn-nav{
+  background:var(--cyan);color:#000;
+  font-family:var(--font);font-weight:700;font-size:12px;
+  letter-spacing:.06em;border:none;cursor:pointer;
+  padding:8px 20px;border-radius:var(--r-sm);
+  transition:all .25s cubic-bezier(.16,1,.3,1);
+  white-space:nowrap;
+}
+.btn-nav:hover{transform:scale(1.04);box-shadow:0 0 24px var(--cyan-glow)}
+
+/* HERO */
+.hero{
+  min-height:100vh;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;
+  padding:140px 24px 100px;position:relative;overflow:hidden;
+}
+.hero-noise{
+  position:absolute;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:0;opacity:.4;
+}
+.hero-orb{
+  position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-60%);
+  width:900px;height:900px;border-radius:50%;
+  background:radial-gradient(circle at center,
+    rgba(0,212,255,0.12) 0%,
+    rgba(0,212,255,0.04) 35%,
+    transparent 70%);
+  pointer-events:none;
+  animation:orbPulse 8s ease-in-out infinite;
+}
+.hero-orb2{
+  position:absolute;top:50%;left:30%;
+  transform:translate(-50%,-50%);
+  width:500px;height:500px;border-radius:50%;
+  background:radial-gradient(circle,rgba(0,212,255,0.05) 0%,transparent 70%);
+  pointer-events:none;
+  animation:orbPulse 12s ease-in-out infinite reverse;
+}
+@keyframes orbPulse{
+  0%,100%{transform:translate(-50%,-60%) scale(1);opacity:.8}
+  50%{transform:translate(-50%,-60%) scale(1.08);opacity:1}
+}
+.hero-content{position:relative;z-index:1}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.2);
+  border-radius:100px;padding:6px 16px;margin-bottom:36px;
+  font-size:11px;font-weight:600;letter-spacing:.18em;color:var(--cyan);
+  text-transform:uppercase;
+}
+.hero-tag-dot{
+  width:6px;height:6px;border-radius:50%;background:var(--cyan);
+  animation:dotPulse 2s ease-in-out infinite;
+}
+@keyframes dotPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.7)}}
+
+.hero h1{
+  font-size:clamp(44px,8vw,96px);
+  font-weight:800;line-height:1.0;
+  letter-spacing:-.04em;max-width:1000px;margin:0 auto 28px;
+}
+.hero h1 em{
+  font-style:italic;font-weight:200;
+  color:rgba(255,255,255,0.45);letter-spacing:-.02em;
+}
+.hero h1 .cyan{color:var(--cyan)}
+.hero-sub{
+  font-size:clamp(15px,2vw,18px);color:var(--muted);
+  max-width:560px;margin:0 auto 52px;line-height:1.8;font-weight:400;
+}
+.hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn-primary{
+  background:var(--cyan);color:#000;
+  font-family:var(--font);font-weight:700;font-size:14px;
+  letter-spacing:.04em;border:none;cursor:pointer;
+  padding:14px 32px;border-radius:var(--r);
+  display:inline-flex;align-items:center;gap:10px;
+  transition:all .3s cubic-bezier(.16,1,.3,1);
+}
+.btn-primary:hover{transform:scale(1.05) translateY(-2px);box-shadow:0 0 40px var(--cyan-glow), 0 12px 40px rgba(0,0,0,.4)}
+.btn-ghost{
+  background:rgba(255,255,255,0.04);color:var(--white);
+  font-family:var(--font);font-weight:600;font-size:14px;
+  border:1px solid rgba(255,255,255,0.12);cursor:pointer;
+  padding:14px 32px;border-radius:var(--r);
+  display:inline-flex;align-items:center;gap:10px;
+  transition:all .3s;
+  backdrop-filter:blur(10px);
+}
+.btn-ghost:hover{background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.22);transform:translateY(-2px)}
+
+/* LED SCREEN PREVIEW */
+.led-wrap{
+  position:relative;z-index:1;
+  margin-top:80px;width:100%;max-width:900px;
+  margin-left:auto;margin-right:auto;
+}
+.led-frame{
+  border-radius:20px;overflow:hidden;
+  border:1px solid rgba(255,255,255,0.08);
+  background:#030303;
+  box-shadow:
+    0 0 0 1px rgba(0,212,255,0.06),
+    0 40px 100px rgba(0,0,0,0.7),
+    inset 0 1px 0 rgba(255,255,255,0.04);
+  aspect-ratio:21/8;
+  position:relative;
+}
+.led-scanline{
+  position:absolute;inset:0;z-index:3;
+  background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,0,0,.08) 3px,rgba(0,0,0,.08) 4px);
+  pointer-events:none;
+}
+.led-inner{
+  display:flex;gap:6px;padding:16px;height:100%;
+  background:linear-gradient(135deg,#060608 0%,#040406 100%);
+}
+.led-slot{
+  flex:1;border-radius:12px;padding:14px 12px;
+  display:flex;flex-direction:column;justify-content:space-between;
+  position:relative;overflow:hidden;
+  transition:all .3s;
+}
+.led-slot.active{
+  background:rgba(0,212,255,0.06);
+  border:1px solid rgba(0,212,255,0.2);
+}
+.led-slot.inactive{
+  background:rgba(255,255,255,0.02);
+  border:1px solid rgba(255,255,255,0.04);
+}
+.led-slot-icon{font-size:18px;margin-bottom:6px}
+.led-slot-name{font-size:8px;font-weight:700;letter-spacing:.12em;color:rgba(255,255,255,0.3);text-transform:uppercase}
+.led-slot-name.ac{color:var(--cyan)}
+.led-live-badge{
+  position:absolute;bottom:10px;right:12px;z-index:4;
+  display:flex;align-items:center;gap:5px;
+  font-size:9px;font-weight:700;letter-spacing:.1em;
+  color:var(--cyan);text-transform:uppercase;
+}
+.led-glow{
+  position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);
+  width:80%;height:40px;
+  background:radial-gradient(ellipse,rgba(0,212,255,0.15) 0%,transparent 70%);
+  pointer-events:none;
+}
+
+/* TICKER */
+.ticker{
+  background:var(--cyan);padding:11px 0;overflow:hidden;
+  border-top:none;
+}
+.ticker-inner{display:flex;gap:56px;white-space:nowrap;animation:scroll 25s linear infinite}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ticker-item{font-size:12px;font-weight:800;letter-spacing:.12em;color:#000;text-transform:uppercase}
+.ticker-sep{color:rgba(0,0,0,0.3);margin:0 4px}
+
+/* SECTIONS */
+section{padding:120px 24px}
+.wrap{max-width:1160px;margin:0 auto}
+.sec-tag{
+  font-size:10px;font-weight:700;letter-spacing:.22em;
+  color:var(--cyan);text-transform:uppercase;margin-bottom:18px;
+  display:flex;align-items:center;gap:8px;
+}
+.sec-tag::before{content:'';display:block;width:20px;height:1px;background:var(--cyan)}
+.sec-title{
+  font-size:clamp(32px,5vw,60px);font-weight:800;
+  letter-spacing:-.03em;line-height:1.05;margin-bottom:24px;
+}
+.sec-sub{
+  color:var(--muted);font-size:17px;line-height:1.8;
+  max-width:520px;font-weight:400;
+}
+
+/* DIVIDER */
+.divider{height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.06),transparent);margin:0}
+
+/* WHAT / HOW CARDS */
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin-top:60px}
+.glass-card{
+  background:rgba(255,255,255,0.025);
+  border:1px solid var(--border);
+  border-radius:var(--r);padding:40px;
+  transition:all .35s cubic-bezier(.16,1,.3,1);
+  position:relative;overflow:hidden;cursor:default;
+}
+.glass-card::before{
+  content:'';position:absolute;inset:0;border-radius:var(--r);
+  background:radial-gradient(600px circle at var(--mx,50%) var(--my,50%),rgba(0,212,255,0.07),transparent 40%);
+  opacity:0;transition:opacity .4s;
+}
+.glass-card:hover::before{opacity:1}
+.glass-card:hover{
+  border-color:rgba(0,212,255,0.2);
+  transform:translateY(-5px);
+  box-shadow:0 20px 60px rgba(0,0,0,.4), 0 0 0 1px rgba(0,212,255,0.1);
+}
+.card-icon{
+  width:52px;height:52px;border-radius:14px;
+  background:rgba(0,212,255,0.08);
+  border:1px solid rgba(0,212,255,0.15);
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;margin-bottom:28px;
+}
+.glass-card h3{
+  font-size:20px;font-weight:700;letter-spacing:-.02em;
+  margin-bottom:12px;line-height:1.2;
+}
+.glass-card p{color:var(--muted);font-size:14px;line-height:1.85;font-weight:400}
+.stat-row{border-top:1px solid var(--border);padding-top:20px;margin-top:24px;display:flex;align-items:baseline;gap:8px}
+.stat-num{font-size:42px;font-weight:800;letter-spacing:-.04em;color:var(--cyan);line-height:1}
+.stat-lbl{font-size:12px;color:var(--muted);font-weight:400;line-height:1.4;max-width:120px}
+
+/* XSKIN / FEATURES */
+.feature-split{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;margin-top:60px}
+@media(max-width:768px){.feature-split{grid-template-columns:1fr;gap:40px}}
+.feature-visual{
+  background:rgba(255,255,255,0.025);
+  border:1px solid var(--border);border-radius:var(--r);
+  aspect-ratio:4/3;position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+}
+.feature-visual-inner{
+  width:90%;height:80%;border-radius:16px;
+  background:linear-gradient(135deg,rgba(0,212,255,0.06),rgba(0,212,255,0.02));
+  border:1px solid rgba(0,212,255,0.15);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+  position:relative;
+}
+.xskin-label{
+  font-size:11px;letter-spacing:.2em;color:var(--cyan);font-weight:700;text-transform:uppercase;
+}
+.xskin-big{
+  font-size:clamp(48px,8vw,80px);font-weight:800;letter-spacing:-.05em;line-height:1;
+  background:linear-gradient(135deg,#fff 0%,var(--cyan) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.xskin-sub{font-size:12px;color:var(--muted);font-weight:400;letter-spacing:.04em}
+.pixel-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(0,212,255,0.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,212,255,0.04) 1px,transparent 1px);
+  background-size:24px 24px;
+  border-radius:16px;
+}
+.feature-list{display:flex;flex-direction:column;gap:24px;margin-top:40px}
+.feature-item{display:flex;gap:18px;align-items:flex-start}
+.feature-check{
+  width:28px;height:28px;border-radius:8px;flex-shrink:0;
+  background:rgba(0,212,255,0.1);border:1px solid rgba(0,212,255,0.2);
+  display:flex;align-items:center;justify-content:center;margin-top:2px;
+}
+.feature-check svg{width:14px;height:14px;stroke:var(--cyan)}
+.feature-item-text h4{font-size:15px;font-weight:700;margin-bottom:4px;letter-spacing:-.01em}
+.feature-item-text p{font-size:13px;color:var(--muted);line-height:1.7}
+
+/* BENTO GRID — RENTIRANJE */
+.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-top:60px}
+.bento-card{
+  background:rgba(255,255,255,0.025);
+  border:1px solid var(--border);border-radius:var(--r);
+  padding:36px;position:relative;overflow:hidden;
+  transition:all .35s cubic-bezier(.16,1,.3,1);
+  cursor:default;
+}
+.bento-card::after{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(0,212,255,0.08),transparent 45%);
+  opacity:0;transition:opacity .4s;border-radius:var(--r);
+}
+.bento-card:hover::after{opacity:1}
+.bento-card:hover{border-color:rgba(0,212,255,0.22);transform:translateY(-4px);box-shadow:0 24px 60px rgba(0,0,0,.4)}
+.bento-wide{grid-column:span 7}
+.bento-narrow{grid-column:span 5}
+.bento-full{grid-column:span 12}
+.bento-third{grid-column:span 4}
+.bento-half{grid-column:span 6}
+@media(max-width:900px){
+  .bento-wide,.bento-narrow,.bento-third,.bento-half{grid-column:span 12}
+}
+.bento-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(0,212,255,0.1);border:1px solid rgba(0,212,255,0.2);
+  border-radius:100px;padding:4px 12px;
+  font-size:10px;font-weight:700;letter-spacing:.14em;color:var(--cyan);
+  text-transform:uppercase;margin-bottom:20px;
+}
+.bento-dims{
+  font-size:clamp(38px,6vw,68px);font-weight:800;
+  letter-spacing:-.04em;line-height:1;margin-bottom:8px;
+}
+.bento-dims span{color:var(--cyan)}
+.bento-px{font-size:12px;color:var(--muted);font-weight:400;letter-spacing:.04em;margin-bottom:20px}
+.bento-tags{display:flex;gap:8px;flex-wrap:wrap}
+.bento-tag{
+  font-size:11px;font-weight:600;padding:5px 12px;border-radius:8px;
+  background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);color:var(--muted2);
+}
+.bento-desc{font-size:14px;color:var(--muted);line-height:1.75;margin-top:16px}
+.bento-featured{background:rgba(0,212,255,0.05);border-color:rgba(0,212,255,0.18)}
+.bento-accent-pill{
+  position:absolute;top:28px;right:28px;
+  background:var(--cyan);color:#000;
+  font-size:9px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+  padding:4px 10px;border-radius:100px;
+}
+.bento-visual{
+  height:100%;min-height:180px;
+  background:linear-gradient(135deg,rgba(0,212,255,0.06),transparent);
+  border-radius:16px;border:1px solid rgba(0,212,255,0.1);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  position:relative;overflow:hidden;margin-top:20px;
+}
+.bento-screen{
+  font-size:56px;font-weight:800;letter-spacing:-.04em;
+  background:linear-gradient(135deg,rgba(255,255,255,.9),rgba(0,212,255,.8));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+
+/* 8x8x8 MODEL */
+.model-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:60px}
+@media(max-width:700px){.model-grid{grid-template-columns:1fr}}
+.model-num{
+  font-size:80px;font-weight:800;letter-spacing:-.05em;line-height:1;
+  color:var(--cyan);opacity:.15;margin-bottom:-10px;
+}
+
+/* CALCULATOR */
+.calc-box{
+  background:rgba(255,255,255,0.02);
+  border:1px solid var(--border);border-radius:var(--r);
+  padding:52px;max-width:880px;margin:60px auto 0;
+  backdrop-filter:blur(10px);
+}
+.calc-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.calc-header span{font-size:14px;color:var(--muted);font-weight:400}
+.calc-num{
+  font-size:52px;font-weight:800;letter-spacing:-.04em;color:var(--cyan);line-height:1;
+}
+input[type=range]{
+  -webkit-appearance:none;width:100%;height:3px;
+  background:rgba(255,255,255,0.08);border-radius:100px;outline:none;
+  margin:16px 0 8px;cursor:pointer;
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:24px;height:24px;border-radius:50%;
+  background:var(--cyan);cursor:pointer;
+  box-shadow:0 0 0 4px rgba(0,212,255,0.15), 0 0 20px rgba(0,212,255,0.5);
+  transition:box-shadow .2s;
+}
+input[type=range]::-webkit-slider-thumb:hover{box-shadow:0 0 0 6px rgba(0,212,255,0.2), 0 0 30px rgba(0,212,255,0.7)}
+.range-labels{display:flex;justify-content:space-between;font-size:11px;color:rgba(255,255,255,0.2);margin-bottom:36px;font-weight:500}
+.calc-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:18px 24px;border-radius:16px;margin-bottom:10px;
+  background:rgba(255,255,255,0.03);border:1px solid var(--border);
+}
+.calc-row-label{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:14px;font-weight:400}
+.calc-row-val{font-size:20px;font-weight:700;letter-spacing:-.02em}
+.calc-net{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:28px;border-radius:20px;margin-top:6px;
+}
+.net-pos{background:rgba(0,212,255,0.05);border:1.5px solid rgba(0,212,255,0.25);box-shadow:0 0 40px rgba(0,212,255,0.08)}
+.net-neg{background:rgba(255,60,80,0.05);border:1.5px solid rgba(255,60,80,0.25)}
+.net-label{font-size:10px;font-weight:700;letter-spacing:.18em;color:var(--muted);text-transform:uppercase;margin-bottom:6px}
+.net-sub{font-size:16px;font-weight:600;letter-spacing:-.01em}
+.net-amount{font-size:clamp(36px,5vw,54px);font-weight:800;letter-spacing:-.04em;line-height:1}
+.net-note{font-size:11px;color:rgba(0,212,255,0.45);text-align:right;margin-top:4px}
+.hint-bar{
+  text-align:center;font-size:13px;font-weight:500;color:var(--cyan);
+  padding:14px;background:rgba(0,212,255,0.05);
+  border-radius:12px;border:1px solid rgba(0,212,255,0.12);
+  margin-top:12px;display:none;
+}
+
+/* WHY SUPPLIERS */
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:60px}
+@media(max-width:800px){.why-grid{grid-template-columns:1fr}}
+
+/* CLIENTS */
+.clients-intro{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:60px;flex-wrap:wrap;gap:24px}
+.clients-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.client-card{
+  background:rgba(255,255,255,0.025);
+  border:1px solid var(--border);border-radius:var(--r);
+  padding:36px;text-align:center;
+  transition:all .3s cubic-bezier(.16,1,.3,1);
+}
+.client-card:hover{border-color:rgba(0,212,255,0.2);transform:translateY(-4px);box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.client-icon-wrap{
+  width:72px;height:72px;border-radius:20px;
+  background:rgba(0,212,255,0.07);border:1px solid rgba(0,212,255,0.12);
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 20px;font-size:32px;
+}
+.client-name{font-size:16px;font-weight:700;letter-spacing:-.01em;margin-bottom:8px}
+.client-desc{font-size:13px;color:var(--muted);line-height:1.7}
+
+/* GUARANTEE */
+.guarantee-wrap{max-width:780px;margin:0 auto;text-align:center}
+.shield-ring{
+  width:88px;height:88px;border-radius:50%;
+  background:rgba(0,212,255,0.06);
+  border:1px solid rgba(0,212,255,0.18);
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 36px;font-size:36px;
+  box-shadow:0 0 40px rgba(0,212,255,0.1);
+}
+.g-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:52px}
+@media(max-width:600px){.g-cards{grid-template-columns:1fr}}
+.g-card{
+  background:rgba(255,255,255,0.025);
+  border:1px solid var(--border);border-radius:18px;
+  padding:22px 18px;display:flex;align-items:center;gap:14px;
+}
+.g-card-icon{font-size:20px}
+.g-card p{font-size:13px;font-weight:600;color:var(--muted2);line-height:1.4}
+
+/* CTA SECTION */
+.cta-section{
+  padding:120px 24px;text-align:center;position:relative;overflow:hidden;
+}
+.cta-orb{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:700px;height:700px;border-radius:50%;
+  background:radial-gradient(circle,rgba(0,212,255,0.1) 0%,transparent 70%);
+  pointer-events:none;
+}
+.cta-section h2{
+  font-size:clamp(36px,6vw,72px);font-weight:800;
+  letter-spacing:-.04em;line-height:1.05;margin-bottom:20px;
+  position:relative;z-index:1;
+}
+.cta-section p{
+  font-size:17px;color:var(--muted);margin-bottom:48px;
+  position:relative;z-index:1;
+}
+.cta-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;position:relative;z-index:1}
+.cta-phone{
+  display:inline-flex;align-items:center;gap:10px;
+  color:var(--muted2);font-size:15px;font-weight:600;
+  padding:14px 24px;border-radius:var(--r);
+  border:1px solid rgba(255,255,255,0.1);
+  transition:all .3s;
+}
+.cta-phone:hover{color:var(--white);border-color:rgba(255,255,255,0.2)}
+.cyan{color:var(--cyan)}
+.italic-light{font-style:italic;font-weight:200;color:rgba(255,255,255,.45)}
+
+/* FOOTER */
+footer{
+  padding:48px 24px;
+  border-top:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:20px;
+}
+.footer-wrap{max-width:1160px;margin:0 auto;width:100%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px}
+.footer-logo{font-size:16px;font-weight:800;letter-spacing:-.01em}
+.footer-copy{font-size:12px;color:var(--muted);font-weight:400}
+.footer-phone{
+  display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;
+  color:var(--muted2);transition:color .2s;
+}
+.footer-phone:hover{color:var(--cyan)}
+
+/* DISPLAY ANIMATION */
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.anim-0{animation:fadeUp .9s cubic-bezier(.16,1,.3,1) both}
+.anim-1{animation:fadeUp .9s .12s cubic-bezier(.16,1,.3,1) both}
+.anim-2{animation:fadeUp .9s .24s cubic-bezier(.16,1,.3,1) both}
+.anim-3{animation:fadeUp .9s .36s cubic-bezier(.16,1,.3,1) both}
+.anim-4{animation:fadeUp .9s .48s cubic-bezier(.16,1,.3,1) both}
+
+/* SECTION BG VARIATIONS */
+.bg-alt{background:#020202}
+.bg-grid{
+  background-image:
+    linear-gradient(rgba(0,212,255,0.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,212,255,0.025) 1px,transparent 1px);
+  background-size:64px 64px;
+}
+
+/* DISPLAY VISUAL */
+.display-visual{
+  background:rgba(255,255,255,0.02);
+  border:1px solid var(--border);border-radius:var(--r);
+  padding:40px;margin-top:60px;position:relative;overflow:hidden;
+}
+.display-label{
+  position:absolute;bottom:20px;left:50%;transform:translateX(-50%);
+  font-size:10px;font-weight:600;letter-spacing:.16em;color:var(--muted);
+  text-transform:uppercase;white-space:nowrap;
+}
+
+/* HERO IMAGE PLACEHOLDER */
+.hero-img-placeholder{
+  width:100%;max-width:900px;margin:0 auto;
+  position:relative;border-radius:24px;overflow:hidden;
+  border:1px solid rgba(255,255,255,0.07);
+  box-shadow:
+    0 0 0 1px rgba(0,212,255,0.06),
+    0 40px 120px rgba(0,0,0,0.8),
+    0 0 80px rgba(0,212,255,0.06);
+  aspect-ratio:21/9;
+  background:#030406;
+}
+.hero-img-placeholder-inner{
+  position:absolute;inset:0;z-index:1;
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
+  padding:28px;gap:10px;
+  background:linear-gradient(to top, rgba(0,212,255,0.04) 0%, transparent 60%);
+}
+.hip-icon{
+  width:56px;height:56px;border-radius:14px;
+  border:1.5px dashed rgba(0,212,255,0.3);
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(0,212,255,0.05);margin-bottom:4px;
+}
+.hip-label{font-size:10px;font-weight:700;letter-spacing:.2em;color:rgba(0,212,255,0.45);text-transform:uppercase;text-align:center}
+.hip-dims{font-size:13px;color:rgba(255,255,255,0.18);text-align:center;font-weight:500;margin-top:2px}
+.hip-desc{font-size:11px;color:rgba(255,255,255,0.12);text-align:center}
+
+/* LED SIMULATION OVERLAY on hero placeholder */
+.led-sim-overlay{
+  position:absolute;inset:0;z-index:2;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:0;
+}
+.led-scanline-hero{
+  position:absolute;inset:0;z-index:5;
+  background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,0,0,.06) 3px,rgba(0,0,0,.06) 4px);
+  pointer-events:none;
+}
+.led-sim-glow-l{
+  position:absolute;left:-60px;top:50%;transform:translateY(-50%);
+  width:300px;height:300px;border-radius:50%;
+  background:radial-gradient(circle,rgba(0,212,255,0.18) 0%,transparent 70%);
+  pointer-events:none;animation:glowPulse 4s ease-in-out infinite;
+}
+.led-sim-glow-r{
+  position:absolute;right:-60px;top:50%;transform:translateY(-50%);
+  width:300px;height:300px;border-radius:50%;
+  background:radial-gradient(circle,rgba(0,180,255,0.12) 0%,transparent 70%);
+  pointer-events:none;animation:glowPulse 4s 2s ease-in-out infinite;
+}
+@keyframes glowPulse{
+  0%,100%{opacity:.7;transform:translateY(-50%) scale(1)}
+  50%{opacity:1;transform:translateY(-50%) scale(1.1)}
+}
+.led-sim-overlay .led-inner{
+  background:rgba(3,4,6,0.82);
+  backdrop-filter:blur(4px);
+  border-top:1px solid rgba(0,212,255,0.12);
+  position:relative;z-index:6;
+}
+.led-floor-glow{
+  position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);
+  width:70%;height:60px;
+  background:radial-gradient(ellipse,rgba(0,212,255,0.2) 0%,transparent 70%);
+  pointer-events:none;
+  filter:blur(8px);
+}
+
+/* GALLERY / CAROUSEL */
+.gallery-section{padding:120px 24px;position:relative;overflow:hidden}
+.gallery-track-wrap{
+  position:relative;overflow:hidden;margin-top:60px;
+  border-radius:var(--r);
+}
+.gallery-track-wrap::before,
+.gallery-track-wrap::after{
+  content:'';position:absolute;top:0;bottom:0;width:120px;z-index:10;pointer-events:none;
+}
+.gallery-track-wrap::before{left:0;background:linear-gradient(to right,var(--bg),transparent)}
+.gallery-track-wrap::after{right:0;background:linear-gradient(to left,var(--bg),transparent)}
+.gallery-track{
+  display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;
+  scrollbar-width:none;-ms-overflow-style:none;
+  padding:0 60px 24px;cursor:grab;
+}
+.gallery-track::-webkit-scrollbar{display:none}
+.gallery-track.dragging{cursor:grabbing;scroll-snap-type:none}
+.gallery-slide{
+  flex:0 0 400px;scroll-snap-align:start;
+  border-radius:20px;overflow:hidden;
+  border:1px solid var(--border);
+  background:#030406;position:relative;
+  aspect-ratio:4/3;
+  transition:border-color .3s, box-shadow .3s;
+}
+.gallery-slide:hover{
+  border-color:rgba(0,212,255,0.25);
+  box-shadow:0 0 40px rgba(0,212,255,0.08), 0 20px 60px rgba(0,0,0,.5);
+}
+/* IMAGE PLACEHOLDER inside each gallery slide */
+.gallery-img-ph{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+  background:linear-gradient(135deg,rgba(0,212,255,0.04),rgba(0,0,0,0.2));
+}
+.gallery-img-ph-icon{
+  width:48px;height:48px;border-radius:12px;
+  border:1.5px dashed rgba(0,212,255,0.3);
+  background:rgba(0,212,255,0.05);
+  display:flex;align-items:center;justify-content:center;
+}
+.gallery-img-ph-label{font-size:9px;font-weight:700;letter-spacing:.18em;color:rgba(0,212,255,0.4);text-transform:uppercase}
+.gallery-img-ph-dims{font-size:11px;color:rgba(255,255,255,0.15);margin-top:2px}
+.gallery-slide-caption{
+  position:absolute;bottom:0;left:0;right:0;
+  padding:20px;
+  background:linear-gradient(to top,rgba(0,0,0,0.85) 0%,transparent 100%);
+  z-index:2;
+}
+.gallery-slide-caption h4{font-size:14px;font-weight:700;letter-spacing:-.01em;margin-bottom:4px}
+.gallery-slide-caption p{font-size:12px;color:var(--muted);line-height:1.5}
+.gallery-controls{
+  display:flex;align-items:center;gap:12px;margin-top:28px;justify-content:center;
+}
+.gallery-btn{
+  width:44px;height:44px;border-radius:50%;
+  border:1px solid rgba(255,255,255,0.1);
+  background:rgba(255,255,255,0.04);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:all .25s;color:var(--white);
+}
+.gallery-btn:hover{border-color:var(--cyan);background:rgba(0,212,255,0.08);color:var(--cyan)}
+.gallery-dots{display:flex;gap:6px;align-items:center}
+.gallery-dot{
+  width:6px;height:6px;border-radius:50%;
+  background:rgba(255,255,255,0.15);cursor:pointer;transition:all .3s;
+}
+.gallery-dot.active{background:var(--cyan);width:20px;border-radius:100px}
+
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="nav-logo-mark">
+      <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="2" y="2" width="5" height="5" rx="1.5" fill="#000"/>
+        <rect x="9" y="2" width="5" height="5" rx="1.5" fill="#000"/>
+        <rect x="2" y="9" width="5" height="5" rx="1.5" fill="#000"/>
+        <rect x="9" y="9" width="5" height="5" rx="1.5" fill="#000" opacity=".4"/>
+      </svg>
+    </div>
+    PIXEL PRO<span>/ Solution</span>
+  </div>
+  <div class="nav-links">
+    <a href="#rentiranje">Rentiranje</a>
+    <a href="#galerija">Galerija</a>
+    <a href="#model">Model</a>
+    <a href="#klijenti">Klijenti</a>
+    <a href="#garancija">Garancija</a>
+  </div>
+  <div class="nav-right">
+    <a href="tel:063571853"><button class="btn-nav">063 / 571-853</button></a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-noise"></div>
+  <div class="hero-orb"></div>
+  <div class="hero-orb2"></div>
+  <div class="hero-content">
+    <div class="hero-tag anim-0">
+      <span class="hero-tag-dot"></span>
+      Digitalna Arhitektura · X-Skin Tehnologija
+    </div>
+    <h1 class="anim-1">
+      Displej koji<br>
+      <em>ne radi za vas</em> —<br>
+      radi <span class="cyan">umesto vas</span>
+    </h1>
+    <p class="hero-sub anim-2">
+      Ugradite pametni LED displej. Vaši dobavljači plaćaju reklame. 
+      Vi ubirati profit. Investicija: nula dinara.
+    </p>
+    <div class="hero-btns anim-3">
+      <a href="tel:063571853">
+        <button class="btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.34 9.27 19.79 19.79 0 01.25 4.63 2 2 0 012.25 2.5h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 9.91a16 16 0 006.29 6.29l1.57-1.57a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0121.5 17z"/></svg>
+          Rezerviši montažu
+        </button>
+      </a>
+      <a href="#rentiranje">
+        <button class="btn-ghost">
+          Istraži displeje
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </a>
+    </div>
+
+    <!-- LED SCREEN PREVIEW -->
+    <div class="led-wrap anim-4">
+      <!-- Hero IMAGE PLACEHOLDER: 1200x800px — glavna Hero fotografija displeja -->
+      <div class="hero-img-placeholder">
+        <div class="hero-img-placeholder-inner">
+          <div class="hip-icon">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="rgba(0,212,255,0.5)" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          </div>
+          <div>
+            <div class="hip-label">IMAGE PLACEHOLDER</div>
+            <div class="hip-dims">1200 × 800 px</div>
+            <div class="hip-desc">Vaša Hero fotografija displeja u ambijentu</div>
+          </div>
+        </div>
+        <!-- LED Screen Simulation Overlay -->
+        <div class="led-sim-overlay">
+          <div class="led-sim-glow-l"></div>
+          <div class="led-sim-glow-r"></div>
+          <div class="led-scanline-hero"></div>
+          <div class="led-inner">
+            <div class="led-slot active"><div class="led-slot-icon">💊</div><div class="led-slot-name ac">Apoteka</div></div>
+            <div class="led-slot active"><div class="led-slot-icon">🏨</div><div class="led-slot-name ac">Hotel</div></div>
+            <div class="led-slot active"><div class="led-slot-icon">👗</div><div class="led-slot-name ac">Butik</div></div>
+            <div class="led-slot active"><div class="led-slot-icon">🚗</div><div class="led-slot-name ac">Auto-salon</div></div>
+            <div class="led-slot inactive"><div class="led-slot-icon" style="opacity:.3">📦</div><div class="led-slot-name">Slobodan</div></div>
+            <div class="led-slot inactive"><div class="led-slot-icon" style="opacity:.3">📦</div><div class="led-slot-name">Slobodan</div></div>
+            <div class="led-slot inactive"><div class="led-slot-icon" style="opacity:.3">📦</div><div class="led-slot-name">Slobodan</div></div>
+            <div class="led-slot inactive"><div class="led-slot-icon" style="opacity:.3">📦</div><div class="led-slot-name">Slobodan</div></div>
+          </div>
+          <div class="led-live-badge">
+            <span class="hero-tag-dot"></span>LIVE
+          </div>
+        </div>
+      </div>
+      <!-- Atmospheric LED glow beneath display -->
+      <div class="led-floor-glow"></div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span class="ticker-item">Digitalna arhitektura</span><span class="ticker-sep">·</span>
+    <span class="ticker-item">X-Skin Tehnologija</span><span class="ticker-sep">·</span>
+    <span class="ticker-item">Bez investicije</span><span class="ticker-sep">·</span>
+    <span class="ticker-item">Montaža za 24h</span><span class="ticker-sep">·</span>
+    <span class="ticker-item">60 dana garancija</span><span class="ticker-sep">·</span>
+    <span class="ticker-item">5 dimenzija displeja</span><span class="ticker-sep">·</span>
+    <span class="ticker-item">Digitalni prodavac</span><span class="ticker-sep">·</span>
+    <span class="ticker-item">Digitalna arhitektura</span><span class="ticker-sep">·</span>
+    <span class="ticker-item">X-Skin Tehnologija</span><span class="ticker-sep">·</span>
+    <span class="ticker-item">Bez investicije</span><span class="ticker-sep">·</span>
+    <span class="ticker-item">Montaža za 24h</span><span class="ticker-sep">·</span>
+    <span class="ticker-item">60 dana garancija</span><span class="ticker-sep">·</span>
+    <span class="ticker-item">5 dimenzija displeja</span><span class="ticker-sep">·</span>
+    <span class="ticker-item">Digitalni prodavac</span><span class="ticker-sep">·</span>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- KAKO FUNKCIONIŠE -->
+<section class="bg-alt">
+  <div class="wrap">
+    <div class="sec-tag reveal">Kako funkcioniše</div>
+    <h2 class="sec-title reveal reveal-d1">Vaš prostor. <span class="italic-light">Tuđa reklama.</span><br><span class="cyan">Vaš profit.</span></h2>
+    <p class="sec-sub reveal reveal-d2">Pixel Pro Solution montira LED displej u vašem lokalu bez ikakve naknade. Vi pronalazite dobavljače koji plaćaju reklamni prostor — a ekran postaje vaš pasivni prihod.</p>
+    <div class="cards-grid">
+      <div class="glass-card reveal reveal-d1">
+        <div class="card-icon">📡</div>
+        <h3>Ugradnja bez troška</h3>
+        <p>Pixel Pro Solution instalira, konfiguriše i održava LED displej na vaš trošak nula. Vi dobijate vrhunsku tehnologiju bez investicije.</p>
+        <div class="stat-row"><span class="stat-num">0</span><span class="stat-lbl">RSD investicije za vas</span></div>
+      </div>
+      <div class="glass-card reveal reveal-d2">
+        <div class="card-icon">📢</div>
+        <h3>Dobavljači pune slotove</h3>
+        <p>Apoteke, hoteli, butici, auto-saloni plaćaju 50–80 EUR mesečno za reklamni slot. Vi ste posrednik koji prima prihod.</p>
+        <div class="stat-row"><span class="stat-num">65€</span><span class="stat-lbl">mesečno po svakom dobavljaču</span></div>
+      </div>
+      <div class="glass-card reveal reveal-d3">
+        <div class="card-icon">💰</div>
+        <h3>Vi uzimate profit</h3>
+        <p>Sa 7 popunjenih slotova zarađujete 335 EUR mesečno — bez ijednog sata aktivnog rada. Ekran prodaje dok vi spavate.</p>
+        <div class="stat-row"><span class="stat-num">335€</span><span class="stat-lbl">neto mesečno uz 7 slotova</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- X-SKIN TEHNOLOGIJA -->
+<section class="bg-grid">
+  <div class="wrap">
+    <div class="feature-split">
+      <div>
+        <div class="sec-tag reveal">X-Skin Tehnologija</div>
+        <h2 class="sec-title reveal reveal-d1">Displej koji<br>se <span class="cyan">uklapa</span> u<br>svaki prostor</h2>
+        <p class="sec-sub reveal reveal-d2" style="margin-bottom:0">X-Skin je naša vlasnička tehnologija tankih okvira koja omogućava postavljanje displeja na gotovo svaku površinu — zid, staklo, pult — bez vizuelnog narušavanja enterijera.</p>
+        <div class="feature-list">
+          <div class="feature-item reveal reveal-d2">
+            <div class="feature-check"><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div class="feature-item-text">
+              <h4>Minimalistički profil</h4>
+              <p>Displej gotovo nestaje u prostoru — vidite samo sliku, ne uređaj. Savršeno se uklapa u svaki enterijer.</p>
+            </div>
+          </div>
+          <div class="feature-item reveal reveal-d3">
+            <div class="feature-check"><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div class="feature-item-text">
+              <h4>4K rezolucija, 1000 nita</h4>
+              <p>Savršena vidljivost i danju i noću. Boje koje zaustavljaju pogled.</p>
+            </div>
+          </div>
+          <div class="feature-item reveal reveal-d4">
+            <div class="feature-check"><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div class="feature-item-text">
+              <h4>Daljinsko upravljanje sadržajem</h4>
+              <p>Sadržaj se menja trenutno putem oblaka — bez tehničara na licu mesta.</p>
+            </div>
+          </div>
+          <div class="feature-item reveal reveal-d5">
+            <div class="feature-check"><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div class="feature-item-text">
+              <h4>Unutrašnja i spoljna upotreba</h4>
+              <p>Zaštita IP54 — radi savršeno u restoranima, hotelskim lobby prostorima i spoljnim terasama.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal reveal-d2">
+        <div class="feature-visual">
+          <div class="pixel-grid"></div>
+          <!-- IMAGE PLACEHOLDER: 600x450px — Fotografija X-Skin displeja u enterijeru -->
+          <div class="img-placeholder" style="width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:32px;">
+            <div style="width:64px;height:64px;border-radius:16px;background:rgba(0,212,255,0.1);border:1.5px dashed rgba(0,212,255,0.35);display:flex;align-items:center;justify-content:center;">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="rgba(0,212,255,0.6)" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            </div>
+            <div style="text-align:center;">
+              <div style="font-size:11px;font-weight:700;letter-spacing:.16em;color:rgba(0,212,255,0.5);text-transform:uppercase;margin-bottom:6px">IMAGE PLACEHOLDER</div>
+              <div style="font-size:12px;color:rgba(255,255,255,0.2);font-weight:400">600 × 450 px</div>
+              <div style="font-size:11px;color:rgba(255,255,255,0.15);margin-top:4px">Fotografija X-Skin displeja u enterijeru</div>
+            </div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px">
+          <div class="glass-card" style="padding:20px;border-radius:16px">
+            <div style="font-size:28px;font-weight:800;letter-spacing:-.03em;color:var(--cyan)">4K</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:4px">Ultra HD rezolucija</div>
+          </div>
+          <div class="glass-card" style="padding:20px;border-radius:16px">
+            <div style="font-size:28px;font-weight:800;letter-spacing:-.03em;color:var(--cyan)">IP54</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:4px">Zaštita od vlage i prašine</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- RENTIRANJE / BENTO GRID -->
+<section id="rentiranje">
+  <div class="wrap">
+    <div class="clients-intro">
+      <div>
+        <div class="sec-tag reveal">5 Digitalnih prodavaca</div>
+        <h2 class="sec-title reveal reveal-d1" style="margin-bottom:0">Dimenzije <span class="cyan">displeja</span></h2>
+      </div>
+      <p class="sec-sub reveal reveal-d2" style="max-width:380px;margin-bottom:0">Svaki format je projektovan za konkretnu lokaciju i publiku — od ulaznih zona do restoranskih šankova.</p>
+    </div>
+
+    <div class="bento">
+      <!-- Wide card: B2 Featured -->
+      <div class="bento-card bento-wide bento-featured reveal reveal-d1">
+        <div class="bento-accent-pill">Najpopularniji</div>
+        <div class="bento-badge"><span class="hero-tag-dot"></span>Format B2</div>
+        <div class="bento-dims">50 <span>×</span> 70<span style="font-size:.5em;color:var(--muted)"> cm</span></div>
+        <div class="bento-px">1080 × 1920 px · Vertikalni</div>
+        <div class="bento-tags">
+          <span class="bento-tag">📍 Pult</span>
+          <span class="bento-tag">📍 Zid</span>
+          <span class="bento-tag">📍 Kasa</span>
+        </div>
+        <div class="bento-desc">Savršen balans vidljivosti i cene reklame. Idealan za kafiće, restorane i maloprodajne objekte. Vaše najtraženije mesto za reklamu.</div>
+      </div>
+
+      <!-- Narrow card: B1 -->
+      <div class="bento-card bento-narrow reveal reveal-d2">
+        <div class="bento-badge">Format B1</div>
+        <div class="bento-dims">70 <span>×</span> 100<span style="font-size:.5em;color:var(--muted)"> cm</span></div>
+        <div class="bento-px">1920 × 1080 px · Horizontalni</div>
+        <div class="bento-tags">
+          <span class="bento-tag">📍 Ulaz</span>
+          <span class="bento-tag">📍 Zid</span>
+        </div>
+        <div class="bento-desc">Maksimalna vidljivost za ulazne zone i wide-screen lokacije.</div>
+      </div>
+
+      <!-- Three equal cards -->
+      <div class="bento-card bento-third reveal reveal-d2">
+        <div class="bento-badge">Poster</div>
+        <div class="bento-dims">48 <span>×</span> 84<span style="font-size:.5em;color:var(--muted)"> cm</span></div>
+        <div class="bento-px">1080 × 1920 px · Vertikalni</div>
+        <div class="bento-tags"><span class="bento-tag">📍 Hodnik</span><span class="bento-tag">📍 Ulaz</span></div>
+        <div class="bento-desc">Klasičan poster format — elegantan i nezaobilazan.</div>
+      </div>
+
+      <div class="bento-card bento-third reveal reveal-d3">
+        <div class="bento-badge">Format B3</div>
+        <div class="bento-dims">30 <span>×</span> 120<span style="font-size:.5em;color:var(--muted)"> cm</span></div>
+        <div class="bento-px">720 × 2880 px · Panoramski</div>
+        <div class="bento-tags"><span class="bento-tag">📍 Polica</span><span class="bento-tag">📍 Šank</span></div>
+        <div class="bento-desc">Ultra-panoramski format za šankove i police. Neočekivan i neizostavan.</div>
+      </div>
+
+      <div class="bento-card bento-third reveal reveal-d4">
+        <div class="bento-badge">Cube XL</div>
+        <div class="bento-dims">100 <span>×</span> 100<span style="font-size:.5em;color:var(--muted)"> cm</span></div>
+        <div class="bento-px">2160 × 2160 px · Kvadratni</div>
+        <div class="bento-tags"><span class="bento-tag">📍 Lobby</span><span class="bento-tag">📍 Izlog</span></div>
+        <div class="bento-desc">Dominantan kvadratni format za premium hotelske i butik prostore.</div>
+      </div>
+
+      <!-- Full width info strip -->
+      <div class="bento-card bento-full reveal" style="padding:28px 36px;border-radius:18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px">
+        <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap">
+          <div style="font-size:13px;font-weight:700;color:var(--muted2);letter-spacing:.04em">Svi formati uključuju:</div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap">
+            <span class="bento-tag">✓ Besplatna montaža</span>
+            <span class="bento-tag">✓ Daljinsko upravljanje</span>
+            <span class="bento-tag">✓ Tehnička podrška</span>
+            <span class="bento-tag">✓ X-Skin okvir</span>
+          </div>
+        </div>
+        <a href="tel:063571853"><button class="btn-primary" style="font-size:13px;padding:11px 24px;border-radius:14px">Dogovori ugradnju →</button></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- GALERIJA DISPLEJA -->
+<section class="gallery-section bg-alt" id="galerija">
+  <div class="wrap">
+    <div class="clients-intro">
+      <div>
+        <div class="sec-tag reveal">Galerija</div>
+        <h2 class="sec-title reveal reveal-d1" style="margin-bottom:0">Displej <span class="cyan">u prostoru</span></h2>
+      </div>
+      <p class="sec-sub reveal reveal-d2" style="max-width:360px;margin-bottom:0">Pogledajte kako naši ekrani izgledaju u restoranima, hotelima i prodajnim prostorima.</p>
+    </div>
+  </div>
+  <div class="gallery-track-wrap reveal reveal-d2">
+    <div class="gallery-track" id="galleryTrack">
+
+      <!-- SLIDE 1 -->
+      <div class="gallery-slide">
+        <!-- IMAGE PLACEHOLDER: 400x300px — Displej u restoranu / kafiću -->
+        <div class="gallery-img-ph">
+          <div class="gallery-img-ph-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="rgba(0,212,255,0.5)" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          </div>
+          <div class="gallery-img-ph-label">Image Placeholder</div>
+          <div class="gallery-img-ph-dims">400 × 300 px</div>
+        </div>
+        <div class="gallery-slide-caption">
+          <h4>Restoran / Kafić</h4>
+          <p>Format B2 · Zidna montaža iza šanka</p>
+        </div>
+      </div>
+
+      <!-- SLIDE 2 -->
+      <div class="gallery-slide">
+        <!-- IMAGE PLACEHOLDER: 400x300px — Displej u hotelskom lobby-ju -->
+        <div class="gallery-img-ph">
+          <div class="gallery-img-ph-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="rgba(0,212,255,0.5)" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          </div>
+          <div class="gallery-img-ph-label">Image Placeholder</div>
+          <div class="gallery-img-ph-dims">400 × 300 px</div>
+        </div>
+        <div class="gallery-slide-caption">
+          <h4>Hotel — Lobby</h4>
+          <p>Cube XL format · Centralni lobby prostor</p>
+        </div>
+      </div>
+
+      <!-- SLIDE 3 -->
+      <div class="gallery-slide">
+        <!-- IMAGE PLACEHOLDER: 400x300px — Displej u apoteci -->
+        <div class="gallery-img-ph">
+          <div class="gallery-img-ph-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="rgba(0,212,255,0.5)" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          </div>
+          <div class="gallery-img-ph-label">Image Placeholder</div>
+          <div class="gallery-img-ph-dims">400 × 300 px</div>
+        </div>
+        <div class="gallery-slide-caption">
+          <h4>Apoteka</h4>
+          <p>Format B1 · Horizontalni, iznad pulta</p>
+        </div>
+      </div>
+
+      <!-- SLIDE 4 -->
+      <div class="gallery-slide">
+        <!-- IMAGE PLACEHOLDER: 400x300px — Displej u butiku / prodavnici -->
+        <div class="gallery-img-ph">
+          <div class="gallery-img-ph-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="rgba(0,212,255,0.5)" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          </div>
+          <div class="gallery-img-ph-label">Image Placeholder</div>
+          <div class="gallery-img-ph-dims">400 × 300 px</div>
+        </div>
+        <div class="gallery-slide-caption">
+          <h4>Butik / Moda</h4>
+          <p>Poster format · Ulazna zona prodavnice</p>
+        </div>
+      </div>
+
+      <!-- SLIDE 5 -->
+      <div class="gallery-slide">
+        <!-- IMAGE PLACEHOLDER: 400x300px — Displej u auto-salonu -->
+        <div class="gallery-img-ph">
+          <div class="gallery-img-ph-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="rgba(0,212,255,0.5)" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          </div>
+          <div class="gallery-img-ph-label">Image Placeholder</div>
+          <div class="gallery-img-ph-dims">400 × 300 px</div>
+        </div>
+        <div class="gallery-slide-caption">
+          <h4>Auto-salon</h4>
+          <p>Format B3 · Panoramski duž izložbenog prostora</p>
+        </div>
+      </div>
+
+      <!-- SLIDE 6 -->
+      <div class="gallery-slide">
+        <!-- IMAGE PLACEHOLDER: 400x300px — Noćna fotografija displeja u mraku -->
+        <div class="gallery-img-ph">
+          <div class="gallery-img-ph-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="rgba(0,212,255,0.5)" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          </div>
+          <div class="gallery-img-ph-label">Image Placeholder</div>
+          <div class="gallery-img-ph-dims">400 × 300 px</div>
+        </div>
+        <div class="gallery-slide-caption">
+          <h4>Noćna vidljivost</h4>
+          <p>Visoka sjajnost · 1000+ nita · Uvek vidljivo</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Controls -->
+  <div class="gallery-controls reveal">
+    <button class="gallery-btn" id="galleryPrev" aria-label="Prethodna slika">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <div class="gallery-dots" id="galleryDots">
+      <div class="gallery-dot active"></div>
+      <div class="gallery-dot"></div>
+      <div class="gallery-dot"></div>
+      <div class="gallery-dot"></div>
+      <div class="gallery-dot"></div>
+      <div class="gallery-dot"></div>
+    </div>
+    <button class="gallery-btn" id="galleryNext" aria-label="Sledeća slika">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- MODEL 8x8x8 -->
+<section class="bg-grid" id="model">
+  <div class="wrap">
+    <div class="sec-tag reveal">Anchor Model</div>
+    <h2 class="sec-title reveal reveal-d1">Model <span class="cyan">8×8×8</span></h2>
+    <p class="sec-sub reveal reveal-d2">Sistem koji se sam finansira: osam dobavljača, osam reklama, osam sekundi po prikazu.</p>
+    <div class="model-grid">
+      <div class="glass-card reveal reveal-d1">
+        <div class="model-num">8</div>
+        <div class="card-icon">📺</div>
+        <h3>Reklamnih slotova</h3>
+        <p>Ekran prikazuje 8 različitih reklama u rotaciji tokom celog dana — vaši gosti uvek vide sveže poruke.</p>
+      </div>
+      <div class="glass-card reveal reveal-d2">
+        <div class="model-num">8</div>
+        <div class="card-icon">⏱</div>
+        <h3>Sekundi po reklami</h3>
+        <p>Svaka reklama traje tačno 8 sekundi — dovoljno da ostavi jak utisak bez dosađivanja gostima.</p>
+      </div>
+      <div class="glass-card reveal reveal-d3">
+        <div class="model-num">8</div>
+        <div class="card-icon">🤝</div>
+        <h3>Dobavljača finansira</h3>
+        <p>Svaki dobavljač plaća svoj slot i finansira vaš ekran. Vi ste posrednik koji ubira profit.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FINANSIJSKA RAČUNICA -->
+<section class="bg-alt">
+  <div class="wrap">
+    <div class="sec-tag reveal">Finansijska računica</div>
+    <h2 class="sec-title reveal reveal-d1">Vaša <span class="cyan">zarada</span> mesečno</h2>
+    <div class="calc-box reveal reveal-d2">
+      <div class="calc-header">
+        <span>Broj popunjenih slotova</span>
+        <div class="calc-num" id="slotNum">7</div>
+      </div>
+      <input type="range" min="1" max="8" value="7" id="slotRange" oninput="updateCalc(this.value)"/>
+      <div class="range-labels"><span>1 slot</span><span>8 slotova</span></div>
+
+      <div class="calc-row">
+        <div class="calc-row-label">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          Fiksni zakup ekrana
+        </div>
+        <span class="calc-row-val" style="color:#ff3c50">−120 EUR</span>
+      </div>
+      <div class="calc-row">
+        <div class="calc-row-label">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+          <span id="grossLabel">Prihod (7 × 65 EUR)</span>
+        </div>
+        <span class="calc-row-val" style="color:var(--cyan)" id="grossVal">+455 EUR</span>
+      </div>
+      <div class="calc-net net-pos" id="netBox">
+        <div>
+          <div class="net-label">Neto profit</div>
+          <div class="net-sub" id="netSub">Zarada uz 7 popunjenih slotova</div>
+        </div>
+        <div style="text-align:right">
+          <div class="net-amount" style="color:var(--cyan)" id="netVal">+335 EUR</div>
+          <div class="net-note" id="netNote">mesečno</div>
+        </div>
+      </div>
+      <div class="hint-bar" id="hintBar">✓ Sa 7+ slotova, ekran zarađuje više nego što košta. Investicija: 0 RSD.</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ZAŠTO DOBAVLJAČI -->
+<section>
+  <div class="wrap">
+    <div class="sec-tag reveal">Zašto dobavljači ovo vole</div>
+    <h2 class="sec-title reveal reveal-d1">Win-win za <span class="cyan">sve strane</span></h2>
+    <div class="why-grid">
+      <div class="glass-card reveal reveal-d1">
+        <div class="card-icon">👁</div>
+        <h3>Idealna publika</h3>
+        <p>Gosti koji su već u lokalu troše. Nisu slučajni prolaznici — to su aktivni kupci koji donose odluke na licu mesta.</p>
+        <div class="stat-row"><span class="stat-num">3×</span><span class="stat-lbl">viša konverzija nego bilbord</span></div>
+      </div>
+      <div class="glass-card reveal reveal-d2">
+        <div class="card-icon">💶</div>
+        <h3>Niska cena</h3>
+        <p>50–80 EUR mesečno je ispod cene svakog bilborda, a publika je znatno kvalitetnija i targetiranija.</p>
+        <div class="stat-row"><span class="stat-num">10×</span><span class="stat-lbl">jeftiniji od outdoor reklame</span></div>
+      </div>
+      <div class="glass-card reveal reveal-d3">
+        <div class="card-icon">🔁</div>
+        <h3>Preporuka, ne reklama</h3>
+        <p>Gost kupuje od partnera lokala. Preporuka vlasnika je najmoćniji oblik marketinga koji postoji.</p>
+        <div class="stat-row"><span class="stat-num">85%</span><span class="stat-lbl">više poverenja u preporuku</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- KLIJENTI -->
+<section class="bg-alt" id="klijenti">
+  <div class="wrap">
+    <div class="clients-intro">
+      <div>
+        <div class="sec-tag reveal">Idealni klijenti</div>
+        <h2 class="sec-title reveal reveal-d1" style="margin-bottom:0">Ko su vaši <span class="cyan">dobavljači?</span></h2>
+      </div>
+      <p class="sec-sub reveal reveal-d2" style="max-width:380px;margin-bottom:0">Svaki lokalni biznis koji želi da dođe do vaše publike u trenutku kupovne odluke.</p>
+    </div>
+    <div class="clients-grid" style="margin-top:0">
+      <div class="client-card reveal reveal-d1">
+        <div class="client-icon-wrap">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="1.5"><path d="M19 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V5a2 2 0 00-2-2z"/><path d="M12 8v4l2 2"/><circle cx="12" cy="12" r="4" stroke-width="1"/></svg>
+        </div>
+        <div class="client-name">Apoteke</div>
+        <div class="client-desc">Vitamini, dodaci, kozmetika. Publika u lokalu je idealna demografija — zdravlje je na umu svima.</div>
+      </div>
+      <div class="client-card reveal reveal-d2">
+        <div class="client-icon-wrap">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <div class="client-name">Hoteli i smeštaj</div>
+        <div class="client-desc">Ekrani u lobby prostorima, barovima i hotelskim hodnicima — gosti imaju vreme i novac za trošenje.</div>
+      </div>
+      <div class="client-card reveal reveal-d3">
+        <div class="client-icon-wrap">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="1.5"><path d="M20.38 3.46L16 2a4 4 0 01-8 0L3.62 3.46a2 2 0 00-1.34 2.23l.58 3.57a1 1 0 00.99.84H5v10a2 2 0 002 2h10a2 2 0 002-2V10h1.15a1 1 0 00.99-.84l.58-3.57a2 2 0 00-1.34-2.23z"/></svg>
+        </div>
+        <div class="client-name">Butici i moda</div>
+        <div class="client-desc">Premium modni brendovi i butici koji žele da dođu do kupaca u ekskluzivnom ambijentu.</div>
+      </div>
+      <div class="client-card reveal reveal-d4">
+        <div class="client-icon-wrap">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="1.5"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 5v3h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        </div>
+        <div class="client-name">Auto-saloni</div>
+        <div class="client-desc">Prodavci novih i polovnih vozila, serviseri i rent-a-car agencije — visoka vrednost po akviziciji kupca.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- GARANCIJA -->
+<section id="garancija" class="bg-grid">
+  <div class="wrap">
+    <div class="guarantee-wrap">
+      <div class="shield-ring reveal">🛡️</div>
+      <div class="sec-tag reveal" style="justify-content:center">Garancija bez rizika</div>
+      <h2 class="sec-title reveal reveal-d1" style="text-align:center">60 dana da se uverite.<br><span class="cyan">Bez penala ako ne.</span></h2>
+      <p class="sec-sub reveal reveal-d2" style="text-align:center;max-width:100%;color:var(--muted)">Ako u prvih 60 dana ne pronađete ni jednog dobavljača, raskidamo ugovor bez ikakvih penala ili troškova. Nulti rizik za vas.</p>
+      <div class="g-cards reveal reveal-d3">
+        <div class="g-card">
+          <span class="g-card-icon">✅</span>
+          <p>Nema skrivenih troškova</p>
+        </div>
+        <div class="g-card">
+          <span class="g-card-icon">⚡</span>
+          <p>Montaža za 24 sata</p>
+        </div>
+        <div class="g-card">
+          <span class="g-card-icon">⭐</span>
+          <p>Podrška 7 dana u nedelji</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-orb"></div>
+  <div class="sec-tag reveal" style="justify-content:center">Poziv na akciju</div>
+  <h2 class="reveal reveal-d1">Vaš ekran vas čeka.<br><span class="cyan">Dobavljači isto.</span></h2>
+  <p class="reveal reveal-d2">Počnite danas — montaža u roku od 24 sata, bez avansa.</p>
+  <div class="cta-btns reveal reveal-d3">
+    <a href="tel:063571853">
+      <button class="btn-primary" style="font-size:15px;padding:16px 36px;border-radius:var(--r)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.34 9.27 19.79 19.79 0 01.25 4.63 2 2 0 012.25 2.5h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 9.91a16 16 0 006.29 6.29l1.57-1.57a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0121.5 17z"/></svg>
+        Rezerviši montažu
+      </button>
+    </a>
+    <a href="tel:063571853" class="cta-phone">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.34 9.27 19.79 19.79 0 01.25 4.63 2 2 0 012.25 2.5h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 9.91a16 16 0 006.29 6.29l1.57-1.57a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0121.5 17z"/></svg>
+      063 / 571-853
+    </a>
+    <a href="mailto:info@outdooro.rs">
+      <button class="btn-ghost" style="font-size:15px;padding:16px 28px">Pošalji upit →</button>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-wrap">
+    <div class="footer-logo"><span class="cyan">PIXEL</span> PRO SOLUTION</div>
+    <div class="footer-copy">© 2025 Pixel Pro Solution · Sva prava zadržana</div>
+    <a href="tel:063571853" class="footer-phone">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.34 9.27 19.79 19.79 0 01.25 4.63 2 2 0 012.25 2.5h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 9.91a16 16 0 006.29 6.29l1.57-1.57a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0121.5 17z"/></svg>
+      063/571-853
+    </a>
+  </div>
+</footer>
+
+<script>
+// ---- SCROLL REVEAL ----
+const reveals = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+  });
+}, {threshold: 0.08, rootMargin:'0px 0px -40px 0px'});
+reveals.forEach(el => io.observe(el));
+
+// ---- HOVER GLOW on glass cards ----
+document.querySelectorAll('.glass-card, .bento-card').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const r = card.getBoundingClientRect();
+    const x = ((e.clientX - r.left) / r.width * 100).toFixed(1);
+    const y = ((e.clientY - r.top) / r.height * 100).toFixed(1);
+    card.style.setProperty('--mx', x + '%');
+    card.style.setProperty('--my', y + '%');
+  });
+});
+
+// ---- CALCULATOR ----
+function updateCalc(v) {
+  v = parseInt(v);
+  const RENT = 120, PRICE = 65;
+  const gross = v * PRICE;
+  const net = gross - RENT;
+  document.getElementById('slotNum').textContent = v;
+  document.getElementById('grossLabel').textContent = `Prihod (${v} × ${PRICE} EUR)`;
+  document.getElementById('grossVal').textContent = `+${gross} EUR`;
+  document.getElementById('netVal').textContent = (net >= 0 ? '+' : '') + net + ' EUR';
+  document.getElementById('netVal').style.color = net >= 0 ? 'var(--cyan)' : '#ff3c50';
+  document.getElementById('netSub').textContent = (net >= 0 ? 'Zarada' : 'Gubitak') + ' uz ' + v + ' popunje' + (v === 1 ? 'nog' : 'nih') + ' slot' + (v === 1 ? 'a' : v < 5 ? 'a' : 'ova');
+  const nb = document.getElementById('netBox');
+  nb.className = 'calc-net ' + (net >= 0 ? 'net-pos' : 'net-neg');
+  document.getElementById('netNote').style.display = net >= 0 ? 'block' : 'none';
+  const hb = document.getElementById('hintBar');
+  if(v >= 7) {
+    hb.style.display = 'block';
+    hb.style.color = 'var(--cyan)';
+    hb.textContent = '✓ Sa 7+ slotova, ekran zarađuje više nego što košta. Investicija: 0 RSD.';
+  } else if(v >= 4) {
+    hb.style.display = 'block';
+    hb.style.color = '#ffaa00';
+    hb.textContent = `⚡ Dodaj još ${7 - v} dobavljač${7 - v === 1 ? 'a' : 'a'} da pokriješ zakup i kreneš u profit.`;
+  } else {
+    hb.style.display = 'none';
+  }
+}
+updateCalc(7);
+
+// Range track fill
+const range = document.getElementById('slotRange');
+function updateTrack() {
+  const val = (range.value - range.min) / (range.max - range.min) * 100;
+  range.style.background = `linear-gradient(to right, var(--cyan) ${val}%, rgba(255,255,255,0.08) ${val}%)`;
+}
+range.addEventListener('input', updateTrack);
+updateTrack();
+
+// ---- GALLERY CAROUSEL ----
+(function(){
+  const track = document.getElementById('galleryTrack');
+  const dots = document.querySelectorAll('.gallery-dot');
+  const prevBtn = document.getElementById('galleryPrev');
+  const nextBtn = document.getElementById('galleryNext');
+  if(!track) return;
+
+  const slides = track.querySelectorAll('.gallery-slide');
+  let current = 0;
+
+  function scrollTo(idx) {
+    current = Math.max(0, Math.min(idx, slides.length - 1));
+    const slide = slides[current];
+    const trackRect = track.getBoundingClientRect();
+    const slideRect = slide.getBoundingClientRect();
+    const offset = slideRect.left - trackRect.left + track.scrollLeft - 60;
+    track.scrollTo({ left: offset, behavior: 'smooth' });
+    dots.forEach((d, i) => d.classList.toggle('active', i === current));
+  }
+
+  prevBtn && prevBtn.addEventListener('click', () => scrollTo(current - 1));
+  nextBtn && nextBtn.addEventListener('click', () => scrollTo(current + 1));
+  dots.forEach((d, i) => d.addEventListener('click', () => scrollTo(i)));
+
+  // Drag to scroll
+  let isDown = false, startX, scrollLeft;
+  track.addEventListener('mousedown', e => {
+    isDown = true; track.classList.add('dragging');
+    startX = e.pageX - track.offsetLeft; scrollLeft = track.scrollLeft;
+  });
+  track.addEventListener('mouseleave', () => { isDown = false; track.classList.remove('dragging') });
+  track.addEventListener('mouseup', () => { isDown = false; track.classList.remove('dragging') });
+  track.addEventListener('mousemove', e => {
+    if(!isDown) return; e.preventDefault();
+    track.scrollLeft = scrollLeft - (e.pageX - track.offsetLeft - startX) * 1.2;
+  });
+
+  // Auto-advance every 4.5s
+  setInterval(() => scrollTo((current + 1) % slides.length), 4500);
+})();
+</script>
+(function(){
+  const track = document.getElementById('galleryTrack');
+  const dots = document.querySelectorAll('.gallery-dot');
+  const prevBtn = document.getElementById('galleryPrev');
+  const nextBtn = document.getElementById('galleryNext');
+  if(!track) return;
+
+  const slides = track.querySelectorAll('.gallery-slide');
+  let current = 0;
+
+  function scrollTo(idx) {
+    current = Math.max(0, Math.min(idx, slides.length - 1));
+    const slide = slides[current];
+    const trackRect = track.getBoundingClientRect();
+    const slideRect = slide.getBoundingClientRect();
+    const offset = slideRect.left - trackRect.left + track.scrollLeft - 60;
+    track.scrollTo({ left: offset, behavior: 'smooth' });
+    dots.forEach((d, i) => d.classList.toggle('active', i === current));
+  }
+
+  prevBtn && prevBtn.addEventListener('click', () => scrollTo(current - 1));
+  nextBtn && nextBtn.addEventListener('click', () => scrollTo(current + 1));
+  dots.forEach((d, i) => d.addEventListener('click', () => scrollTo(i)));
+
+  // Drag to scroll
+  let isDown = false, startX, scrollLeft;
+  track.addEventListener('mousedown', e => {
+    isDown = true; track.classList.add('dragging');
+    startX = e.pageX - track.offsetLeft; scrollLeft = track.scrollLeft;
+  });
+  track.addEventListener('mouseleave', () => { isDown = false; track.classList.remove('dragging') });
+  track.addEventListener('mouseup', () => { isDown = false; track.classList.remove('dragging') });
+  track.addEventListener('mousemove', e => {
+    if(!isDown) return; e.preventDefault();
+    const x = e.pageX - track.offsetLeft;
+    track.scrollLeft = scrollLeft - (x - startX) * 1.2;
+  });
+
+  // Auto-advance
+  setInterval(() => scrollTo((current + 1) % slides.length), 4500);
+})();
+
+
+</body>
+</html>
